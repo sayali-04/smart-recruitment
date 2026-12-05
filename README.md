@@ -1,33 +1,20 @@
 # Smart Recruitment & Job Matching Platform
 
-## About the Project
+**A Spring Boot REST API application that connects candidates with recruiters through job postings, applications, and skill-based job matching.**
 
-Smart Recruitment & Job Matching Platform is a backend web application developed using Java and Spring Boot. It is designed to simplify the recruitment process by connecting candidates with recruiters through job postings, job applications and skill-based job matching.
+**Project Status:** 🚧 Ongoing
 
-The application provides separate roles for Candidates and Recruiters. Candidates can view available jobs and apply for suitable opportunities, while recruiters can manage job postings and track applications.
+---
 
-The project focuses on REST API development, authentication, authorization, database management and secure backend development.
+## 📌 Project Overview
 
-**Project Status:** Ongoing
+The **Smart Recruitment & Job Matching Platform** is a backend web application developed using Java and Spring Boot to simplify the recruitment process.
 
-## Technologies Used
+The application connects candidates and recruiters through separate role-based workflows. Candidates can explore available job opportunities, apply for suitable positions, and track their applications. Recruiters can create and manage job postings, review applications, and update application statuses.
 
-| Technology | Purpose |
-|---|---|
-| Java 21 | Backend programming |
-| Spring Boot | Backend application development |
-| Spring Security | Application security |
-| JWT | User authentication |
-| Spring Data JPA | Database operations |
-| Hibernate | ORM |
-| MySQL | Relational database |
-| Maven | Dependency management |
-| JUnit 5 | Unit testing |
-| Mockito | Mocking dependencies for unit tests |
-| Postman | REST API testing |
-| Git & GitHub | Version control |
+The project focuses on REST API development, JWT authentication, role-based authorization, database management, and secure backend development.
 
-## Features
+## ✨ Features
 
 ### 1. Candidate Management
 - Candidate registration and login.
@@ -41,14 +28,14 @@ The project focuses on REST API development, authentication, authorization, data
 - Recruiter registration and login.
 - Secure password storage using BCrypt.
 - Create job postings.
-- Update and delete their own job postings.
-- View applications received for their jobs.
-- Update application status.
+- Update and delete own job postings.
+- View applications received for own jobs.
+- Update application statuses.
 
 ### 3. Job Management
-- Create, retrieve, update and delete job postings.
-- Store job details such as job title, company name, location, description, required skills and salary.
-- Restrict job modifications to the recruiter who created the job.
+- Create, retrieve, update, and delete job postings.
+- Store job title, company name, location, description, required skills, and salary.
+- Restrict job modifications to the recruiter who created the posting.
 
 ### 4. Job Application Management
 - Candidates can apply for available jobs.
@@ -59,8 +46,8 @@ The project focuses on REST API development, authentication, authorization, data
 
 ### 5. Skill-Based Job Matching
 - Compare candidate skills with job-required skills.
-- Calculate a skill matching percentage.
-- Help identify jobs that match a candidate's technical skills.
+- Calculate skill matching percentages.
+- Identify job opportunities based on candidate technical skills.
 
 ### 6. Authentication and Authorization
 - JWT-based authentication.
@@ -72,9 +59,26 @@ The project focuses on REST API development, authentication, authorization, data
 ### 7. Exception Handling and Validation
 - Input validation using Jakarta Validation.
 - Global exception handling.
-- Custom exceptions for duplicate applications, duplicate emails and missing records.
+- Custom exceptions for duplicate applications, duplicate emails, and missing records.
 
-## User Roles
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Java 21 | Backend programming |
+| Spring Boot | Backend application development |
+| Spring Security | Authentication and authorization |
+| JWT | Token-based authentication |
+| Spring Data JPA | Database operations |
+| Hibernate | Object-relational mapping |
+| MySQL | Relational database |
+| Maven | Dependency management |
+| JUnit 5 | Unit testing |
+| Mockito | Mocking dependencies for unit tests |
+| Postman | REST API testing |
+| Git & GitHub | Version control |
+
+## 👥 User Roles
 
 | Candidate | Recruiter |
 |---|---|
@@ -85,7 +89,7 @@ The project focuses on REST API development, authentication, authorization, data
 | | View Applications for Own Jobs |
 | | Update Application Status |
 
-## Database Design
+## 🗄️ Database Design
 
 MySQL is used as the relational database.
 
@@ -94,15 +98,15 @@ The application contains the following main entities:
 - **Candidate:** Stores candidate details and login credentials.
 - **Recruiter:** Stores recruiter and company details.
 - **Job:** Stores job posting information and recruiter relationship.
-- **Application:** Stores candidate job applications, application date and status.
+- **Application:** Stores candidate job applications, application date, and status.
 
-## REST API Endpoints
+## 🔗 REST API Endpoints
 
 | HTTP Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/candidates/register` | Register candidate |
 | POST | `/api/recruiters/register` | Register recruiter |
-| POST | `/api/auth/login` | Login |
+| POST | `/api/auth/login` | User login |
 | GET | `/api/candidates` | Retrieve candidates |
 | GET | `/api/jobs` | Retrieve jobs |
 | POST | `/api/jobs` | Create job |
@@ -114,9 +118,9 @@ The application contains the following main entities:
 
 **Note:** Protected endpoints require a valid JWT token and the appropriate role. Additional application endpoints may be added as development continues.
 
-## Security Testing
+## 🔐 Security Testing
 
-The application has been tested for authentication, role-based authorization and ownership restrictions.
+The application has been tested for authentication, role-based authorization, and ownership restrictions.
 
 Examples:
 - Unauthorized requests are rejected.
@@ -124,22 +128,56 @@ Examples:
 - Recruiters cannot modify jobs created by other recruiters.
 - Recruiters cannot view applications belonging to other recruiters' jobs.
 
-## Unit Testing
+## 🧪 Unit Testing
 
 JUnit 5 and Mockito are used for unit testing the skill-matching service.
 
-## How to Run the Project
+## 📂 Project Structure
+
+The application follows a standard Maven and Spring Boot project layout.
+
+```text
+smart-recruitment/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── [Application source packages]
+│   │   └── resources/
+│   │       └── application.properties
+│   │
+│   └── test/
+│       └── java/
+│           └── [Test source packages]
+│
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── README.md
+```
+
+## ⚙️ Installation and Setup
 
 ### Prerequisites
+
+Make sure you have installed:
+
 - Java 21 or later
 - MySQL Server
 - IntelliJ IDEA or another Java IDE
 - Postman
+- Git
 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone github.com/sayali-04/smart-recruitment
+```
+
+Navigate to the project directory:
+
+```bash
+cd smart-recruitment
 ```
 
 ### Step 2: Create the Database
@@ -163,7 +201,9 @@ spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 ```
 
-Use your own database credentials. Never upload actual passwords or secret keys to GitHub.
+Replace the placeholders with your MySQL credentials.
+
+**Security Note:** Never commit actual database passwords or secret keys to GitHub.
 
 ### Step 4: Run the Application
 
@@ -173,13 +213,16 @@ For Windows:
 mvnw.cmd spring-boot:run
 ```
 
-The backend application will run at:
+The backend application will start at:
 
-`http://localhost:8080`
+```text
+http://localhost:8080
+```
 
 ### Step 5: Test APIs Using Postman
 
-Use Postman to test:
+Use Postman to test the following functionalities:
+
 - Candidate and recruiter registration.
 - User login and JWT authentication.
 - Job creation and management.
@@ -187,7 +230,7 @@ Use Postman to test:
 - Application status management.
 - Role-based access and security restrictions.
 
-## Future Enhancements
+## 🚀 Future Improvements
 
 - Complete remaining backend functionality and testing.
 - Create a Postman collection for API documentation.
@@ -195,10 +238,36 @@ Use Postman to test:
 - Enhance skill-based job recommendations.
 - Add more integration tests.
 
-## Author
+## 🤝 Contributing
+
+Contributions, suggestions, and feedback are welcome.
+
+If you would like to contribute:
+
+1. Fork the repository.
+2. Create a new feature branch.
+3. Make your changes.
+4. Commit your changes.
+5. Push the branch to your fork.
+6. Open a Pull Request.
+
+## 📄 License
+
+No license has been specified for this project yet. A license can be added when the project is ready for distribution or external contributions.
+
+---
+
+## 👩‍💻 Author
 
 **Sayali Pawar**
 
 Computer Engineering Graduate
 
 Interested in Java Development and Backend Engineering.
+
+- GitHub: [Sayali-04](https://github.com/Sayali-04)
+- LinkedIn: [Sayali Pawar](https://www.linkedin.com/in/sayali-pawar-3015532b5/)
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
