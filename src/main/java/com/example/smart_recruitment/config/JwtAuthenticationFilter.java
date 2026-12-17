@@ -2,7 +2,6 @@
 package com.example.smart_recruitment.config;
 
 import com.example.smart_recruitment.service.JwtService;
-
 import io.jsonwebtoken.JwtException;
 
 import jakarta.servlet.FilterChain;
@@ -45,7 +44,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = authHeader.substring(7);
 
         try {
-
             String email = jwtService.extractEmail(token);
             String role = jwtService.extractRole(token);
 

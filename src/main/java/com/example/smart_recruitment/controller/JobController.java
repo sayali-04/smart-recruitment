@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import jakarta.validation.Valid;
 import java.util.List;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 @RestController
 @RequestMapping("/api/jobs")
@@ -30,6 +31,7 @@ public class JobController {
     }
 
     // Create Job API
+    @PreAuthorize("hasRole('RECRUITER')")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public JobResponseDTO createJob(
@@ -58,6 +60,8 @@ public class JobController {
 
         return JobMapper.toResponseDTO(job);
     }
+
+    @PreAuthorize("hasRole('RECRUITER')")
     @PutMapping("/{id}")
     public JobResponseDTO updateJob(
             @PathVariable Long id,
@@ -70,7 +74,7 @@ public class JobController {
         return JobMapper.toResponseDTO(updatedJob);
     }
 
-
+    @PreAuthorize("hasRole('RECRUITER')")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteJob(@PathVariable Long id) {

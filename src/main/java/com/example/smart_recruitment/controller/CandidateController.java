@@ -75,6 +75,7 @@ public class CandidateController {
     }
 
     // Delete Candidate API
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteCandidate(@PathVariable Long id) {

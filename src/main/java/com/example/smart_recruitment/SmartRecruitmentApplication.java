@@ -10,7 +10,6 @@ public class SmartRecruitmentApplication {
 
 		SpringApplication.run(SmartRecruitmentApplication.class, args);
 
-		System.out.println("SmartRecruitmentApplication started");
 	}
 
 }

@@ -35,6 +35,10 @@ public class Job {
     @Positive(message = "Salary must be greater than zero")
     private Double salary;
 
+    @ManyToOne
+    @JoinColumn(name = "recruiter_id")
+    private Recruiter recruiter;
+
     public Job() {
     }
 
@@ -94,5 +98,13 @@ public class Job {
 
     public void setSalary(Double salary) {
         this.salary = salary;
+    }
+
+    public Recruiter getRecruiter() {
+        return recruiter;
+    }
+
+    public void setRecruiter(Recruiter recruiter) {
+        this.recruiter = recruiter;
     }
 }

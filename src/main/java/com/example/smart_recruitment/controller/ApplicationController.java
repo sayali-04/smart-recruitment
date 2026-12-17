@@ -8,6 +8,7 @@ import com.example.smart_recruitment.entity.ApplicationStatus;
 import com.example.smart_recruitment.service.ApplicationService;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -21,6 +22,7 @@ public class ApplicationController {
         this.applicationService = applicationService;
     }
 
+    @PreAuthorize("hasRole('CANDIDATE')")
     @PostMapping("/candidate/{candidateId}/job/{jobId}")
     @ResponseStatus(HttpStatus.CREATED)
     public ApplicationResponseDTO applyForJob(
@@ -33,6 +35,7 @@ public class ApplicationController {
         return ApplicationMapper.toResponseDTO(application);
     }
 
+    @PreAuthorize("hasRole('CANDIDATE')")
     @GetMapping("/candidate/{candidateId}")
     public List<ApplicationResponseDTO> getApplicationsByCandidate(
             @PathVariable Long candidateId) {
@@ -43,6 +46,7 @@ public class ApplicationController {
                 .toList();
     }
 
+    @PreAuthorize("hasRole('RECRUITER')")
     @GetMapping("/job/{jobId}")
     public List<ApplicationResponseDTO> getApplicationsByJob(
             @PathVariable Long jobId) {
@@ -53,6 +57,7 @@ public class ApplicationController {
                 .toList();
     }
 
+    @PreAuthorize("hasRole('RECRUITER')")
     @PutMapping("/{applicationId}/status")
     public ApplicationResponseDTO updateApplicationStatus(
             @PathVariable Long applicationId,
@@ -65,6 +70,8 @@ public class ApplicationController {
         return ApplicationMapper.toResponseDTO(application);
     }
 
+
+    @PreAuthorize("hasRole('RECRUITER')")
     @GetMapping
     public List<ApplicationResponseDTO> getAllApplications() {
         return applicationService.getAllApplications()
