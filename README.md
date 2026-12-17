@@ -2,7 +2,7 @@
 
 **A Spring Boot REST API application that connects candidates with recruiters through job postings, applications, and skill-based job matching.**
 
-**Project Status:** 🚧 Ongoing
+**Project Status:** Backend Development Completed
 
 ---
 
@@ -115,8 +115,9 @@ The application contains the following main entities:
 | POST | `/api/applications/candidate/{candidateId}/job/{jobId}` | Apply for job |
 | GET | `/api/applications/candidate/{candidateId}` | View candidate applications |
 | GET | `/api/applications/job/{jobId}` | View job applications |
+| PUT | `/api/applications/{applicationId}/status?status={status}` | Update application status |
 
-**Note:** Protected endpoints require a valid JWT token and the appropriate role. Additional application endpoints may be added as development continues.
+**Note:** Protected endpoints require a valid JWT token and the appropriate role.
 
 ## 🔐 Security Testing
 
@@ -127,10 +128,14 @@ Examples:
 - Candidates cannot view another candidate's applications.
 - Recruiters cannot modify jobs created by other recruiters.
 - Recruiters cannot view applications belonging to other recruiters' jobs.
+- Recruiters cannot update application statuses for jobs owned by other recruiters.
 
 ## 🧪 Unit Testing
 
 JUnit 5 and Mockito are used for unit testing the skill-matching service.
+
+- Tested skill-matching functionality.
+- All 6 unit tests are passing.
 
 ## 📂 Project Structure
 
@@ -142,13 +147,12 @@ smart-recruitment/
 ├── src/
 │   ├── main/
 │   │   ├── java/
-│   │   │   └── [Application source packages]
+│   │   │   └── com/example/smart_recruitment/
 │   │   └── resources/
 │   │       └── application.properties
 │   │
 │   └── test/
 │       └── java/
-│           └── [Test source packages]
 │
 ├── mvnw
 ├── mvnw.cmd
@@ -171,7 +175,7 @@ Make sure you have installed:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone github.com/sayali-04/smart-recruitment
+git clone https://github.com/Sayali-04/smart-recruitment.git
 ```
 
 Navigate to the project directory:
@@ -201,9 +205,11 @@ spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 ```
 
-Replace the placeholders with your MySQL credentials.
+Configure the required JWT secret and expiration properties as well.
 
-**Security Note:** Never commit actual database passwords or secret keys to GitHub.
+Replace the placeholders with your local configuration.
+
+**Security Note:** Never commit actual database passwords or JWT secret keys to GitHub.
 
 ### Step 4: Run the Application
 
@@ -219,7 +225,15 @@ The backend application will start at:
 http://localhost:8080
 ```
 
-### Step 5: Test APIs Using Postman
+### Step 5: Run Unit Tests
+
+For Windows:
+
+```bash
+mvnw.cmd test
+```
+
+### Step 6: Test APIs Using Postman
 
 Use Postman to test the following functionalities:
 
@@ -232,11 +246,10 @@ Use Postman to test the following functionalities:
 
 ## 🚀 Future Improvements
 
-- Complete remaining backend functionality and testing.
-- Create a Postman collection for API documentation.
 - Improve job search and filtering.
 - Enhance skill-based job recommendations.
 - Add more integration tests.
+- Develop a frontend interface in the future.
 
 ## 🤝 Contributing
 
